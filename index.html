@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parejas Cero</title>
+<style>
+:root{
+  color-scheme:dark;
+  --night:#0b1a20;--line:rgba(243,236,217,.18);--ivory:#f3ecd9;--muted:#b9c4bf;--amber:#ffb53d;--amber-h:#ffc965;--mint:#5ef0b0;
+  --pink:#ff4f9e;--pink-l:#ff8cc0;--vio:#8a63ff;--vio-l:#bba5ff;
+  --display:"Bahnschrift","DIN Condensed","Arial Narrow","Roboto Condensed","Liberation Sans Narrow",sans-serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","Consolas","SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;font-family:var(--ui);color:var(--ivory);
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,79,158,.16),transparent 50%),radial-gradient(ellipse at 85% 10%,rgba(138,99,255,.18),transparent 50%),
+  radial-gradient(ellipse at 50% 100%,rgba(255,181,61,.14),transparent 55%),linear-gradient(#0f2a33,var(--night));}
+.card{width:min(760px,100%);padding:34px 34px 28px;border-radius:24px;background:rgba(13,31,38,.88);border:1px solid var(--line);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,181,61,.1);text-align:center;animation:in .5s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+h1{margin:6px 0 4px;font-family:var(--display);font-size:clamp(44px,8vw,72px);font-weight:700;line-height:1}
+h1 span{color:var(--amber);font-weight:400}
+.lead{margin:8px auto 26px;max-width:520px;color:var(--muted);font-size:18px;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 18px 20px;border-radius:18px;text-decoration:none;color:var(--ivory);
+  background:rgba(4,16,20,.6);border:2px solid var(--line);transition:transform .18s,border-color .18s,box-shadow .18s}
+.opt:hover,.opt:focus-visible{transform:translateY(-4px);border-color:var(--amber);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 26px rgba(255,181,61,.25);outline:none}
+.opt.d3{border-color:rgba(255,181,61,.55)}
+.opt b{font-family:var(--display);font-size:40px;line-height:1}
+.opt .name{font-size:20px;font-weight:800}
+.opt small{color:var(--muted);font-size:15px;line-height:1.35}
+.opt .go{margin-top:6px;padding:9px 20px;border-radius:11px;font-weight:800;font-size:17px;background:rgba(243,236,217,.1);border:1px solid var(--line)}
+.opt.d3 .go{background:var(--amber);color:#2b1a00;border-color:transparent;box-shadow:0 4px 0 #9d6400}
+.pic{height:84px;display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.sq{width:20px;height:20px;border-radius:4px;display:block}
+.sq.p{background:var(--pink)}.sq.n{background:var(--vio)}
+.col2{display:grid;grid-template-columns:repeat(2,20px);gap:3px}
+.stk{display:flex;flex-direction:column;gap:4px;perspective:500px}
+.cb{width:26px;height:26px;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-32deg)}
+.cb i{position:absolute;inset:0;border-radius:4px}
+.cb i:nth-child(1){transform:translateZ(13px)}
+.cb i:nth-child(2){transform:rotateY(90deg) translateZ(13px);filter:brightness(.8)}
+.cb i:nth-child(3){transform:rotateX(90deg) translateZ(13px);filter:brightness(1.25)}
+.cb.p i{background:linear-gradient(135deg,var(--pink-l),var(--pink))}.cb.n i{background:linear-gradient(135deg,var(--vio-l),var(--vio))}
+.note{margin:22px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}.card{padding:26px 18px 22px}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.opt{transition:none}}
+</style>
+</head>
+<body>
+<main class="card" role="dialog" aria-labelledby="t" aria-describedby="d">
+  <div class="kicker">Números enteros · 1.º ESO</div>
+  <h1 id="t">Parejas <span>◇</span> Cero</h1>
+  <p class="lead" id="d">Elige cómo quieres ver los cubos. La actividad es la misma en las dos versiones.</p>
+  <div class="opts">
+    <a class="opt d2" href="2d.html">
+      <div class="pic" aria-hidden="true">
+        <div class="col2"><i class="sq p"></i><i class="sq p"></i><i class="sq p"></i><i class="sq p"></i><i class="sq p"></i><i class="sq p"></i></div>
+        <div class="col2"><i class="sq n"></i><i class="sq n"></i><i class="sq n"></i><i class="sq n"></i></div>
+      </div>
+      <b>2D</b><span class="name">Versión clásica</span>
+      <small>Tablero plano y ligero. Ideal para ordenadores modestos o tabletas.</small>
+      <span class="go">Abrir en 2D</span>
+    </a>
+    <a class="opt d3" href="3d.html">
+      <div class="pic" aria-hidden="true">
+        <div class="stk"><div class="cb p"><i></i><i></i><i></i></div><div class="cb p"><i></i><i></i><i></i></div><div class="cb p"><i></i><i></i><i></i></div></div>
+        <div class="stk"><div class="cb n"><i></i><i></i><i></i></div><div class="cb n"><i></i><i></i><i></i></div></div>
+      </div>
+      <b>3D</b><span class="name">Contenedor 3D</span>
+      <small>Torres de cubos que puedes girar y acercar. Necesita WebGL.</small>
+      <span class="go">Abrir en 3D</span>
+    </a>
+  </div>
+  <p class="note">Puedes cambiar de versión cuando quieras con el botón «⇄ Versión» de arriba.</p>
+</main>
+<script>document.querySelector('.opt.d3').focus({preventScroll:true})</script>
+</body>
+</html>
